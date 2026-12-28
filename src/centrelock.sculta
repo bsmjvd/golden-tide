@@ -1,0 +1,11 @@
+# Titanium centre lock, measured in millimetres
+units("mm")
+_lockshaft = cyl(20.8,70,segs=48)
+centrelock = cyl(38.5,7,segs=80)
+ | bevel(outer_rim,1.1,segs=3)
+ | add(cyl(32.7,22,segs=6,z0=1) | bevel(vertical,2,segs=3) | bevel(top_rim,1.4,segs=3))
+ | cut(_lockshaft)
+ | cut(cyl(23.5,6,z0=19,segs=48))
+ | cut(cyl(1.8,13,segs=12),at=[(34*cos(i*pi/9),34*sin(i*pi/9),0) for i in range(18)])
+ | smooth(angle=35)
+ | mat("Ti",color=(.72,.59,.42),metallic=.9,roughness=.21)

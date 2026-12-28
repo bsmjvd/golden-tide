@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Golden Tide / Eclipse V</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020407;color:#f9f6f0;font:13px "Segoe UI",Arial,sans-serif}
+body{display:grid;place-items:center}#gate{position:relative;width:min(100vw,177.77778vh);aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#070c13}
+canvas{display:block;width:100%;height:100%;touch-action:none}body.orbit canvas{cursor:grab}body.orbit canvas:active{cursor:grabbing}
+#brand{position:absolute;top:4.2%;left:3.05%;font-size:clamp(9px,1vw,14px);font-weight:600;letter-spacing:.19em;display:flex;align-items:center;gap:.82em;text-shadow:0 1px 7px #000d;pointer-events:none}
+#brand i{width:1.36em;height:1.36em;border-radius:50%;box-shadow:inset .26em -.14em .02em #ffda85,0 0 12px #ffd17b43;transform:rotate(-27deg)}
+#brand small{font-size:.78em;font-weight:500;color:#fff4d9;letter-spacing:.16em}
+#brand b{opacity:.6;font-weight:400}
+#rail,dialog,.glass{background:linear-gradient(165deg,#1d2128e5,#090c12ee);border:1px solid #ffffff2b;box-shadow:0 8px 30px #0005,inset 0 1px #ffffff10;backdrop-filter:blur(20px);color:#f9f7f2}
+#rail{position:absolute;bottom:3.6%;left:50%;transform:translateX(-50%);padding:7px 12px 9px;border-radius:17px;width:min(820px,90%);user-select:none}
+.hidden .ui,.hidden #tip{display:none!important}.hidden,.hidden canvas{cursor:none!important}
+#track{position:relative;padding:0 3px;height:16px;display:flex;align-items:center}
+input[type=range]{appearance:none;width:100%;height:3px;background:linear-gradient(90deg,#f4cd81 var(--pos,0%),#ffffff40 var(--pos,0%));margin:0;cursor:pointer;border-radius:3px}
+input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#ffdfa0;box-shadow:0 0 6px #ffc97354}
+#track span{position:absolute;top:5px;bottom:5px;background:#fdf5e888;width:1px;pointer-events:none}
+.row{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:8px;background:transparent;padding:0 8px;height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .14s}
+select{font-size:12px;max-width:124px;background:#ffffff09;padding:0 4px}option{background:#181e26;color:#f4f1e9}
+button:hover,select:hover{background:#ffffff20}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ebc274}
+button:disabled{opacity:.4;cursor:default}svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#play{background:#f8d898;color:#11151b;border-radius:50%;width:33px;height:33px;flex-shrink:0}#timer{font:12px Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em;padding:0 6px;color:#ffe1a3}
+#timer small{color:#bbbcc3;font-size:11px}#export{font-weight:500;color:#ffdd99;background:#f7d38414}
+.vr{height:18px;width:1px;background:#ffffff2a;margin:0 4px}#object{max-width:78px}
+#boot{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 41%,#172538,#040609 68%);z-index:10}
+#boot>div{text-align:center;width:min(440px,80%)}#boot em{display:block;width:58px;height:58px;border-radius:50%;margin:0 auto 32px;box-shadow:inset 3px -3px 1px #f6ca76,0 0 32px #ffcb6524}
+#boot h1{font-size:16px;font-weight:500;letter-spacing:.24em}#boot p,#tip{color:#cacbd0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+progress{appearance:none;width:100%;height:3px;display:block;margin:18px 0;border:0}progress::-webkit-progress-bar{background:#ffffff24}progress::-webkit-progress-value{background:#f3ca82}
+[hidden]{display:none!important}#tip{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);padding:10px 16px;border-radius:12px;max-width:90%;color:white}
+dialog{border-radius:20px;padding:24px;width:min(420px,92vw);max-height:95vh}dialog::backdrop{background:#0206118c;backdrop-filter:blur(3px)}
+dialog h2{margin:0 0 6px;font-size:21px;font-weight:550}dialog p{line-height:1.6;color:#bbc1cb;margin:10px 0 17px}
+dialog select{width:100%;max-width:none;height:42px;padding:0 12px}dialog .row{justify-content:end;margin-top:20px}#begin{background:#f4cf89;color:#171920;font-weight:600;padding:0 16px}
+#message{line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:900px){#rail{padding:4px 9px 7px;width:91%}button{padding:0 5px}select{max-width:95px}#timer small,.vr,.extra{display:none}.row{gap:2px}}
+@media(max-width:670px){#rail{width:94%;bottom:2%;border-radius:12px}button,select{font-size:10px;height:26px;padding:0 2px}#play{height:25px;width:25px}#timer{font-size:10px;padding:0 3px}select{max-width:73px}svg{width:14px;height:14px}#object,#quality,#hide{display:none}}
+@media(max-width:430px){#chapters{max-width:56px}#timer{font-size:9px}#full{display:none}#camera{max-width:64px}#rail{padding:2px 6px 4px}}
+#brand{pointer-events:auto;padding:0 4px;height:1.86em}#brand:hover{color:#ffe6b7;background:#0002}
+#timer{gap:4px}#timer b{font-weight:500;font-size:10px;color:#fed079}
+#notes{width:min(608px,94vw);max-height:min(87vh,810px);padding:23px 27px;scrollbar-color:#b39868 transparent}
+#notes header{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}
+#notes h2{margin:0;font-size:18px;font-weight:500}
+#notes h3{font-size:13px;color:#ffdf9f;font-weight:500;margin:17px 0 8px}
+#notes p{font-size:12px;margin:5px 0 12px;color:#ced4dc}
+#cameraKeys{display:grid;grid-template-columns:repeat(5,1fr);gap:3px 6px}
+#cameraKeys span{white-space:nowrap}
+@media(max-width:540px){#cameraKeys{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:355px){#cameraKeys{grid-template-columns:repeat(2,1fr)}}
+#notes kbd{font:12px Consolas,monospace;color:#ffdc93}
+#closeNotes{font:22px Arial;width:31px;height:31px;background:#ffffff0e;border-radius:50%}
+#metrics{width:100%;border-collapse:collapse;line-height:1.55;font-variant-numeric:tabular-nums;font-size:12px}
+#metrics td,#metrics th{padding:3px 0;border-bottom:1px solid #ffffff12;text-align:right}
+#metrics td:first-child,#metrics th:first-child{text-align:left;color:#bfc7ce}#metrics th{color:#ffe1a3;font-weight:500}
+#metrics th:last-child{color:#d4b2ff}#metrics td{white-space:nowrap}
+#readout{font-family:Consolas,monospace;letter-spacing:.01em}
+@media(max-width:550px){#notes{padding:14px}#metrics{font-size:10px}#metrics td:first-child{white-space:normal}}
+</style></head><body>
+<main id="gate">
+<canvas id="screen" aria-label="3D racing scene"></canvas>
+<button id="brand" class="ui" title="About the scene and controls · I" aria-label="Golden Tide. About the scene and controls"><i></i>GOLDEN TIDE <b>/</b><small>ECLIPSE V</small></button>
+<nav id="rail" class="ui" aria-label="Playback">
+<div id="track"><input id="seek" type="range" min="0" max="1499" step="1" value="0" aria-label="Frame"></div>
+<div class="row">
+<button id="restart" title="Restart · R"></button>
+<button id="play" title="Play or pause · Space"></button>
+<button id="timer" title="Playback speed · S" aria-label="Change playback speed"></button>
+<select id="chapters" title="Chapters" aria-label="Chapter"></select>
+<span class="vr"></span>
+<select id="camera" title="Camera · 1–9, 0" aria-label="Camera"></select>
+<select id="object" title="Choose a car to inspect" aria-label="Car"><option>Jesko</option><option>Utopia</option></select>
+<button id="sound" title="Mute or unmute · M"></button>
+<select id="quality" aria-label="Preview quality" title="Preview resolution"><option value="0">Auto</option><option value="1280">720p</option><option value="1920">1080p</option><option value="2560">1440p</option><option value="3840">4K</option></select>
+<button id="shot" title="Save a 4K PNG"></button>
+<button id="export" title="Export video"></button>
+<button id="full" title="Toggle full screen · F"></button>
+<button id="hide" title="Hide controls · H"></button>
+</div></nav>
+<div class="glass" id="tip" role="status" hidden></div>
+<div id="boot"><div><em></em><h1>GOLDEN TIDE</h1><progress aria-label="Loading progress" id="progress" max="100" value="2"></progress><p id="loading">Preparing the scene</p></div></div>
+</main>
+<dialog id="output" aria-labelledby="exportTitle"><h2 id="exportTitle">Export video</h2><p>Director camera · 3840 × 2160<br>1,500 frames · 60 fps · 25 s · 48 kHz stereo</p>
+<select id="codec" aria-label="Video format"></select><progress aria-label="Export progress" id="done" max="1500" value="0" hidden></progress>
+<p id="message"></p><div class="row"><button id="cancel">Close</button><button id="begin">Save</button></div></dialog>
+<dialog id="notes" aria-labelledby="notesTitle">
+<header><h2 id="notesTitle">Golden Tide / Eclipse V</h2><button id="closeNotes" aria-label="Close" autofocus>×</button></header>
+<p><kbd>Space</kbd> Play or pause · <kbd>R</kbd> Restart · <kbd>← →</kbd> Step one frame · <kbd>Shift + ← →</kbd> Seek one second<br>
+<kbd>S</kbd> Speed 1×, ½× or ¼× · <kbd>M</kbd> Mute · <kbd>H</kbd> Show or hide controls · <kbd>F</kbd> Full screen · <kbd>I</kbd> Help</p>
+<p id="cameraKeys"></p>
+<p>In Free Orbit, drag to rotate, hold Shift while dragging to pan, and scroll to zoom. A 4K PNG captures your current view. Video export always uses the Director camera and includes all 25 seconds of sound.</p>
+<h3 id="readout"></h3>
+<table id="metrics"></table>
+<p id="cues"></p>
+<h3>About this scene</h3>
+<p>The original GLBs, camera data and recordings were unavailable. This version uses six custom models and a camera track calibrated against 12 reference points. Engine, tyre, water and impact sounds are synthesised in 48 kHz stereo.</p>
+<p>Vehicle specifications are estimates. Live wheel readings show left / right. Paired axle specifications show front / rear. The centre of mass is measured above the deck and from the midpoint of the wheelbase, with positive Z pointing forward. The simulation runs at 480 steps per second and increases to 1,440 near key events. Water motion, aerodynamic forces and peak loads are approximate.</p>
+</dialog>
+<noscript>Enable JavaScript and WebGL2 in Chromium.</noscript>
+<script>window.addEventListener("error",e=>{if(e.message){document.getElementById('loading').textContent=e.message;window.fail=e.message}})</script>
+<!--bundle--></body></html>

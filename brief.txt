@@ -1,0 +1,174 @@
+GOLDEN TIDE  /  ECLIPSE V
+An independent 3D build for Claude Opus 5.6  •  25.000 s  •  16:9  •  60 fps
+
+Build the finished interactive 3D scene now. Deliver the working file Golden-Tide-Opus56.html. I will render the full film myself. Do not spend the run rendering a finished video. Use your time to make the actual scene exceptional, to test it and to repair what you find. A plan alone is insufficient.
+
+THE FILM
+
+Start centimeters above wet teak with two real-looking hypercars closing on us. A liquid-gold Koenigsegg Jesko with a black wing is on screen left. A deep amethyst Pagani Utopia with visible purple carbon is on screen right. Amber sunlight skips across hundreds of wet planks. A moon is moving in front of the sun. For several seconds the audience should wonder where this race is happening.
+
+The Pagani feints behind the Jesko and comes back alongside. A breaker sweeps the course. They touch. We catch the pursuit in the yacht's architectural glass. One rear wheel hangs above open ocean. The cars recover and crest a raised tender hatch into an eclipsed sky. Two dolphins lead us out to the first clear view of the entire moving superyacht. Finish on the cars, side by side, a single brilliant bead of sunlight between them. Make the turning points readable on a phone in a silent side-by-side comparison.
+
+The scale of the yacht, the apparent size of the sun and the accelerated eclipse are intentional cinematic liberties. Within that world every movement must have a cause, a duration and consequences. Aim for the material fidelity, weight and shot discipline of a high-end automotive commercial.
+
+WHAT IS FIXED AND WHAT YOU CREATE
+
+Use only the six supplied static GLBs, the camera CSV and this brief as project inputs. Start a clean implementation. Do not inspect another build, fetch a completed version, or import another project's scripts, simulation, car paths, rendered frames, sky, deck or audio mix. You choose the engine internals, numerical methods, driving controls, shaders, rigging and tools. Author the actual scene, animation, physics, effects, lighting, audio and exporter yourself. You may preprocess meshes offline, including in Blender. Standard general-purpose libraries are allowed if bundled locally with their required licenses.
+
+Models/ contains six independent, compact static Tripo assets with embedded base color, metallic/roughness and normal maps.
+
+01-Jesko-Gold.glb       Gold car, original 8192 px color map
+02-Utopia-Violet.glb    Purple car, original 8192 px color map
+03-Superyacht.glb       Vessel design and material reference for the full refit
+04-Driver-Jesko.glb     Black and gold race suit
+05-Driver-Utopia.glb    Purple race suit
+06-Dolphin.glb          Rig this animal and animate two individuals
+
+Inspect the raw assets before designing the rig. Each is a single static mesh, normalized separately. Expect fused parts and uneven scan detail. Restore or replace weak geometry, preserve the recognizable silhouettes and color identities and make all six assets contribute visibly. No rig, wheel cuts, animation clips, physics values, environment, car transforms, sound or finished images are supplied. If an input cannot be read, identify the exact problem and finish all unaffected work. Never silently substitute a primitive.
+
+THE SHARED CAMERA IS LOCKED
+
+Director-25s-60fps.csv contains the actual director camera at every output frame. Parse and embed it. It is the only permitted choreography data. Use it unchanged for the default director view, its preview and its export. Do not generate a similar spline. Do not auto-track your cars, smooth the data, add shake, stabilize the horizon in post, crop, zoom, mirror, reframe or insert extra cuts. Contact impulses, lens changes and roll are already in the camera. Design and tune the action to land inside this framing.
+
+- Exactly 1,500 rows after the header. Frames 0 through 1499 inclusive. Frame i appears at i / 60 seconds. End at 25.000 s. No duplicated final frame, no opening title, no fade or padding. Shot IDs 1 to 9. New shots start at frames 0, 142, 288, 422, 597, 729, 869, 1013 and 1270.
+- film_s is presentation time. action_s is the common physical time in seconds, including the edit's slow motion. Integrate the scene on the latter and present it on the former. Physical time runs from 0 to about 18.755 s. Do not slow gravity, multiply the camera by this clock, or apply the slow motion twice. Derive wheel rotation, water transport, suspension and vehicle momentum in physical time. Schedule sound on the film clock using the same events.
+- Right-handed deck-local coordinates, metres. Y up. The bow is near Z = 0, the cars race toward increasing Z, X increases toward the exposed edge in the near-loss shot. The yacht travels bow first toward negative Z. Camera positions are already relative to the deck. Apply any conversion of world origin or basis consistently to the whole scene and camera. Avoid double application of roll or translation.
+- eye_x/y/z is optical center. forward_x/y/z is a unit direction, not a target point. up_x/y/z is the corrected camera up vector including roll. Local camera looks down its negative Z axis. Screen right is forward cross up. vfov_deg is vertical field of view in degrees. Use perspective, aspect 16/9, near_m, far 19500 m and focus_m for optical focus. No horizontal lens shift. Keep the full gate on other screens with letterboxing.
+- At integer frames use the exact rows. Between frames interpolate orientation on the shortest arc within the same shot. At a cut hold the outgoing camera until the first incoming frame. Never interpolate through a cut or carry temporal history across it. An optional alternate camera must not affect Director or the simulation.
+
+SPATIAL REGISTRATION
+
+Use the following sparse stage marks for alignment. They are approximate framing constraints, not a position animation. Choose plausible driving inputs, tune the approach and run your own simulation. Let the result deviate naturally within the shot. Do not derive car transforms from the camera or interpolate between these marks as the final vehicle motion.
+
+The fictional yacht spans about 1040 m in length and 146 m at its widest. Main deck Y = 0, average sea level Y = -22.65. The race runs from Z about 21 to 515. Keep the foredeck open through Z about 545. Curve its sides continuously. Approximate positive edge X at Z 21, 98, 186, 230, 252, 273, 354 and 515 is 20.5, 40.5, 55.5, 60, 61.8, 63.45, 68.5 and 73 m respectively. Shape the hull, cap rail and contact surface together. Allow the Utopia's outboard tyre to slide off a low flush lip at the designated point. Do not put a safety rail across the stunt.
+
+In starting formation the gold car is near (X -1.44, Z 21.33) and purple near (+1.32, 20.83), moving about 25 m/s. Approximate lengths are 4.66 m and 4.61 m with widths around 2.1 m. Set tyre radii, chassis clearance, suspension travel, wheelbase, seat and driver scale against the repaired meshes. Ground the tyres first.
+
+01  •  0000–0141  •  Duel
+Begin at speed. Show both noses, road contact, lit edges and individual wet reflections immediately. The camera backs out and drifts laterally. Let the Jesko build a lead while the Pagani changes line behind its wake. Delay the large-scale reveal.
+
+02  •  0142–0287  •  Gold
+At the cut, frame the Jesko's front corner near X 9, Z 97.5. In the lens cover catch a displaced reflection of the partly covered sun. Follow the fender, rim, door line and intake as the camera rolls out to see the purple car close again. Keep the silhouette razor clean in this close pass. Thread actual gaps between recessed deck fittings.
+
+03  •  0288–0421  •  White water
+Rear chase. A crest strikes the hull, throws spray across the lip and sends a shallow advancing sheet into their line around frame 324. Show the loss of grip before the yaw. A glancing brush near X 29, Z 187 at frame 351 brings the gold front flank against the violet rear quarter. Make the contact unmistakable. Both deflect and separate. Damp the secondary body motion. Let the two tyre plumes change with the steering and surface depth. The following kicks near frames 370 and 385 belong to the wash and hull response.
+
+04  •  0422–0596  •  A race inside the glass
+Build a real yacht windbreak with dark-backed marine glazing, thin champagne edging, gasket, curved steel returns and a lit plinth on the deck. Its vertical optical face is at Z 252, X 24 to 47.72, Y 0.38 to 3.642, facing toward decreasing Z. Keep the right-hand exit clear. It must belong to the boat.
+At frame 470 the camera sees the approach in the glass. Violet on the left, gold on the right. The pair is about 20 m short of the pane. Render the same live 3D cars, wheels, spray, wet boards, sky and eclipse from the physically reflected viewpoint with correct parallax, occlusion, handedness and clipping. Keep the glass image sharp enough to see steering. Include a hint of transmission, surface grime near the gasket and view-dependent highlights. No decal, duplicate driving scene, delayed texture, video feed or floating mirror.
+Around frames 496–531 the end post wipes across frame. The lens swivels in one continuous movement onto the real pair exiting past X 48 and above. Gold passes on the inside, violet outside. Verify the windbreak, cars and camera never intersect. Keep the same action running during the wipe.
+
+05  •  0597–0728  •  One tyre out
+Tight on the Pagani's outboard rear wheel, beside the deck lip near Z 273. Reduce support as the patch crosses the edge around frame 622. Reach full droop only if travel and timing allow. Hold the danger long enough to read it, then recover contact near frame 674. Gold stays inboard. The camera pulls wider during the correction. No invisible floor, reset or instant snap upright.
+
+06  •  0729–0868  •  The run-up
+The recovered cars cut back inboard past separate capstans, recessed hatches and service fittings. Make them brake, load the outside tyres and accelerate through an S-shaped line. The raised tender hatch has an approach about 16 m long, a width about 11.24 m, a rise about 0.67 m and an exit lip near X 33.28, Z 354.2, pointing about 8 degrees toward decreasing X from +Z. The changing slope and edge must be visible before takeoff. Render the surface the wheels actually use.
+
+07  •  0869–1012  •  The black sun
+Return low in front. Approach the lip at roughly 33–35 m/s in action time. Front axle clears before rear. Last tyre releases around frames 879 and 881. Aim for first touchdowns near frames 977 and 984, gold first, near Z 380. This is less than one physical second of flight, expanded by the edit. Let the two cars unload, float through totality, land with different weights and correct a small yaw. Both cars must be travelling forward with grip again before the reveal.
+
+08  •  1013–1269  •  Open ocean
+Stay with two dolphins on the bow wave. Stage the first breach around X 40, Z -35 and the second around X 35, Z -55. Apexes near frames 1056 and 1082. Show their submerged bodies through the water before they break the surface. The same continuous crane move rises and sweeps back to reveal the entire moving yacht, wake, lit decks and tiny racers. They must keep driving while off camera. Design the bow, sea and waterline to work through the whole camera move.
+
+09  •  1270–1499  •  Gold returns
+Cut to a low, symmetrical tracking portrait. The pair closes from Z about 455 to 515. Gold on screen left, violet on screen right. Settle into two lanes about 2.65 m apart. Keep the amber path between them and an almost black sun high in the center with a brilliant gold bead on its lower-right limb. Let the last four seconds breathe. Preserve speed through the last frame. No end card, logo over the image or freeze.
+
+PHYSICS AND ANIMATION  /  HIGHEST PRIORITY
+
+Make the sequence hold up with the HUD hidden, audio muted and playback slowed to a quarter speed. Build a coherent simulation in metres, kilograms and seconds. Choose the solver and demonstrate the effects. Use sufficiently fine, repeatable integration independent of rendering speed, with extra precision at collision, edge and landing. Choose, document and sanity-check a separate mass, inertia, center of mass, wheel inertia, spring travel, damping, tyre grip and aerodynamic load for each vehicle. Treat unknown values as estimates. Never claim a measured specification you do not have.
+
+Use a driver controller or authored throttle, gear, braking, clutch and steering commands. You may optimize those controls through repeated simulation. Caching your own computed results for random access is encouraged. Do not keyframe the final vehicle poses as a substitute for driving, snap to a timing marker, copy the camera trajectory, or attach either car to the lens. Preserve the fixed camera if there is tension between a shot and the physics. Retune earlier entrances, speed, line, local surface or grip within credible bounds. Accept a small event offset and disclose it before inventing a force or teleporting a car.
+
+01  Ground contact and weight
+
+Give each car independent wheel carriers and four contact tests against the actual moving surfaces, including the hatch, puddles and deck boundary. Track compression and rebound, unsprung mass, travel limits, bump stops, pitch, heave, roll, yaw, load transfer, aerodynamic drag and downforce. Differentiate the Jesko's firm response from the Utopia's more progressive motion. Braking loads the front, acceleration loads the rear and cornering loads the outer tyres. Make the roll lag the change of direction and decay. Rigid panels must stay rigid. Include subtle tyre deflection at the contact patch, no sinking rims, no bobbing body tied to a sine wave and no duplicated wheels inside the arches.
+
+02  Traction and drift
+
+Each tyre must react to local wheel speed, actual surface velocity at its patch, slip angle, longitudinal slip, normal load, temperature or operating condition and water depth. Share finite grip between braking, drive and cornering. Loaded tyres do not gain infinite grip. Distinguish dry teak, damp seams, standing water, a moving sheet, metal and airborne states. The front tyres part a bow sheet and leave a briefly depleted track. The rear tyres see that changed water. Hydroplaning should reduce authority first, cause a brief delay in steering response, then progressively restore grip as the film thins. Avoid random sideways displacement.
+
+Keep heading and velocity distinct. Show the rear stepping out under a believable perturbation, the driver looking through the exit, steering into the slide, catching the returning grip and unwinding smoothly. Allow small secondary corrections. The front wheels have separate inner and outer steering angles. A rolling wheel advances by its own travelled distance and rolling radius under grip. Under slip, braking, drive or flight its angular momentum changes consistently. Rotate tyre, valve, drilled rotor and spokes about a concentric local axle. The caliper stays on its upright. No spinning caliper, lateral rim wobble, skating tyre, detached shadow or wrong-way wheel rotation. Use local optical integration for high angular speed while preserving the sharp bodywork.
+
+03  Impact, edge and recovery
+
+Resolve the actual closest surface features during the brush. Use the contact normal, relative speed, effective mass, friction and off-center lever arms to change the linear and angular motion of both cars. Keep rigid volumes separate including between timesteps. A light glancing contact produces a brief scrape, clear lateral deflection, opposing reaction, sprung body response and driver inertia. It cannot launch a car or reverse a whole velocity. Show a brief fan of ejected water and only cause-appropriate debris. Tyre scrub and the scrape stop when the vehicles separate. Do not let the scored camera kick be the only evidence of contact.
+
+As the Utopia's outboard rear patch leaves the deck, support falls to zero and the three remaining contact loads redistribute. The unsupported wheel loses drive and braking force against the road, retains angular inertia and falls against damper resistance until droop is limited. The body tips and yaws under the remaining loads. Check sidewall clearance against the vertical lip. Show a physically reachable way back across the rounded edge. Contact resumes at the tyre, then the carrier compresses, the body follows, a smaller rebound settles and the wheel regains grip. The wheel must never pass through solid wood.
+
+04  Ramp and landing
+
+Derive launch from the visible hatch surface normal, true approach speed, suspension energy and final tyre release. Keep a continuous center-of-mass path and angular momentum through release. After all wheels lose support, integrate gravity near 9.81 m/s² in an inertial frame, relative air and plausible aero forces. The boat keeps moving under the cars. In free flight there are no ground forces or steering-induced lateral turns. Track droop, free spin and throttle lift. Never add an upward impulse just to hit a camera cue. Use the velocity into the landing surface to determine the first tyre strike, individual spring compression, bump-stop engagement if needed, load transfer, spray impulse, brief lateral slip, rebound, countersteer and settling. A laterally offset second car should land differently. No copy-pasted bounces or vertical reset.
+
+05  Humans and mechanics
+
+Give both drivers separate fitted race seats, harness anchors, Alcantara bolsters, contrasting seam thread, believable footwells, steering columns, instrument binnacles, mirrors and pedal positions. Sculpt or re-pose the supplied suits into plausible seated bodies with shoulders, elbows, wrists and hands connected. Gloves grip the rim near nine and three. Match wheel rotation to the steering rack. Follow the rim without twisting through the forearms. Show a slight head lead into the bend and delayed helmet motion under braking, contact and touchdown. Keep the pelvis supported and belts taut. No torso emerging from a seat, helmet through glass, empty interior or floating fingers. A free camera must withstand inspection from both sides.
+
+06  Moving vessel, ocean and animals
+
+Give the vessel mass. Establish consistent forward motion, slow heave, small coherent roll and pitch and a response to the large hit. All fittings, glazing, tyres, water and horizon must agree in their reference frames. The exterior ocean has its own world inertia. Avoid translating the entire sea and sky with the ship. Make long swells carry shorter wind waves. Let capillary ripples deform highlights at grazing angles. Vary direction, wavelength and phase with distance. Crest profiles must sharpen, curl, topple and collapse. Break spray into sheets, strand-like ligaments, heavy droplets and a wind-sheared mist. Resolve distinct drift, drag, gravity, splashdown, secondary beads, foam persistence and drainage. Create bow pressure, a diverging wake, turbulent stern boil and small eddies behind hull details. No gelatinous cones, identical repeating hills, static white noise or foam glued to the hull.
+
+Water that reaches the teak has a source. Show the crest meeting the hull and the falling sheet spreading, thinning, catching light, flowing with heel, gathering at seams and running to drains. Let heavy drops fall sooner than mist. Wheel spray follows the past contact path in world space, modified by air and wheel speed. It must remain behind in a curved wake as the car turns. A wheel in the air stops creating new contact spray, while previously released droplets continue. Reuse the same wetness and velocity field for optics, spray, physics and sound.
+
+Use a continuous articulated dolphin spine, vertical tailstock wave, flexible flukes, subtle fin trim and a stiff skull. Give the two animals unequal phase, size and effort. Show a submerged acceleration, nose-out breach, body following the tangent, tail leaving last, reduced thrust once the tail clears, a gravity-driven arc, then a tapered nose-first entry. Build displacement, a travelling splash crown, entrained bubbles, subsurface light and expanding rings anchored to the actual moving water surface. The entire animal must be visible beneath clear wave faces. No rigid model rotating around its center, cartoon bounce or identical pair in formation.
+
+LOOK DEVELOPMENT
+
+The image must be rich before bloom, color grading or upscaling. Spend most of the budget on objects nearest the locked lens. Preserve identical hero geometry, textures, clearcoat, reflections, lighting, wheel detail and material resolution during play, pause, scrubbing and export. Even 1–5 preview fps is acceptable on a 16 GB RTX 4070 Ti Super for this offline-quality experiment. Never deliberately add lag or run an unbounded allocation. Optimize waste, avoid memory spikes and keep controls responsive. Final quality is evaluated in the scene itself. A 4K setting cannot rescue unfinished models.
+
+Cars  /  Inspect shaded and wireframe silhouettes from every close camera. Rebuild damaged wheel arches as clean continuous lips with real inner liners. Retain hard design creases and smooth broad reflections. Repair scan dents, seams, baked black patches, polygon steps, faceted normals and holes. Rebuild rubber seals, panel gaps, spoiler supports, wing cutouts, diffuser vanes, intakes with depth, honeycomb, mesh, carbon weave with correct scale and direction, mirror housings and glass, wheel fasteners and functional brake hardware. Thin panel gaps should read through actual geometry, occlusion and reflection continuity. No drawn black outline. Preserve individual identifiers, accurate small badges, filled paint to every edge and distinct front and rear signatures. Make Jesko light guides and Utopia's clustered circular projector optics legible behind curved transparent covers. Include emitter depth, internal reflectors, subtle lens flare only at bright angles, brake lamps linked to deceleration and real spill onto spray and wet wood.
+
+Materials  /  Use a physically plausible linear-light workflow. Gold is layered metallic automotive paint with fine flake and a polished outer coat. Deep violet remains violet in shadow. Preserve fine directional carbon under lacquer. Distinguish rough rubber, satin metal, gloss paint, safety glass, smoked glazing, woven cloth and wet wood. Let large highlights travel over each curve without crawling, smearing, exploding or exposing model seams. Treat roughness and normal data as linear. Droplets have varied size, contact angle, coalescence and wind-driven trails. Keep their scale in millimetres on the body. Do not texture every surface with the same noise.
+
+Yacht  /  Refit the source into an elegant, purposeful silhouette. Smooth the hull and build clean continuous decks and an extended drivable foredeck. Rework the bridge, terraces, wraparound dark windows, metal mullions, lit interior layers, overhangs, radar domes, mast, rails, lifelike stairs, stern pool and swim platforms to hold up from the crane shot. Use purposeful maritime hardware for the chicanes, with machined lips, fasteners, gaskets, rope turns, seams, insets, edge bevels and contact shadows. Each obstacle occupies real space and requires a driving decision. Maintain the sightlines. No highway graphics, boxes, cones, floating props or repeated square tiles.
+
+Teak  /  Separate long staggered boards with dark caulking, planed grain, varied cut, subtly rounded worn edges, end grain, countersunk fittings and direction-dependent wet sheen. Keep grain anchored through the whole move. Puddles reflect actual moving lights and cars. Vary the sharpness with the film depth, disturbance and wood roughness. Show the gold strip of sunlight breaking up along the centerline between the cars. Prevent texture crawl far down the deck and shimmer at the horizon.
+
+Eclipse  /  Begin with a warm, deeply directional sun, a thin amber horizon, storm-blue clouds with gold linings and layered shafts through openings. Place the apparent sun toward negative Z, approximately 6.8 degrees above the horizon, centered in the final camera. Use a cinematic apparent solar diameter around six degrees. Give the photosphere fine granulation, edge darkening and a hot core. Move a separate slightly larger opaque lunar disc across it from lower right toward upper left. The dark limb must exist beyond the lit disc. Preserve a clean silhouette, subdued earthshine and minute edge relief. The sun never turns into a black texture.
+
+Build a continuous transit. Show partial coverage in the glass, a thin crescent on approach, near-total coverage over the crest, a brief complete occultation around frames 925–960, a wispy uneven corona, isolated bright beads, and a growing lower-right diamond ring by the final duel. Time-compress the celestial event deliberately. Match sky, direct irradiance, specular highlights, shadow softness, cloud rims, shafts, headlight activation, warm yacht accents, glazing, water and eye adaptation to the same visible light. Preserve detail in the silhouettes. No global yellow filter, stretched sun, drifting reflection, duplicated flare, black crush or pure-white disc with a uniform glow.
+
+Sea and atmosphere  /  Mix deep navy troughs, translucent petrol-blue faces, glassy cyan edges, restrained electric-turquoise bioluminescence only where agitation excites it, warm amber glints and soft foam. Show refraction, depth-dependent extinction and scattering, moving caustics and underwater silhouettes. Keep a physically consistent distant horizon and continuous weather in every direction, including glass and reflections. Check the full 360-degree seam and the low-angle sea-to-sky transition while the vessel rolls. No visible texture boundary, flat band, vertical join or tilting sky attached to the deck.
+
+Image  /  Stable antialiasing, high precision shadows and contact occlusion without acne. Use restrained highlight roll-off, small optical bloom and natural perspective. Keep body contours, emblems and lighting crisp in motion. Restrict perceived speed blur to appropriate moving details, spray and background. No whole-frame blur, ghost cars, temporal trails after cuts, excessive chromatic aberration, giant lens dirt or vignette hiding defects.
+
+SOUND
+
+Create an original synchronized non-musical stereo sound design at 48 kHz. Use authorized nonmusical recordings or an available sound-effects tool for source sounds. No soundtrack or narration. Give the Jesko a muscular, fast, percussive V8 identity and the Utopia a smoother, layered V12 identity. Derive RPM, load, gearing, shift interruption, intake, turbo lift and overrun from each vehicle's actual state. Prevent short audible loops, synthetic oscillator drones, idle at full throttle and unrelated gear changes. Split sources by distance and direction relative to the camera. Keep the mix continuous through the editorial cuts. Do not treat a camera teleport as physical Doppler.
+
+Make wet tyre hiss, hydroplaning, loaded scrub, wind, hull slap, moving water, braking, the short contact transient and metal scrape, suspended-wheel silence, two separate touchdown thumps, cabin rattles and two dolphin entries respond to the same event history. Give the jump a brief breath as tyre noise drops away. Preserve stereo space and low-end weight without digital clipping or inaudible detail. Keep the mix synchronized even when preview is slow. If source audio is unavailable, flag exactly what is missing. Never mislabel generated material as a real recording.
+
+DELIVERY
+
+Produce one self-contained offline HTML for a current Chromium desktop browser on Windows. Open from disk with WebGL2, Web Audio and all required models, shaders, textures, camera samples, sounds and libraries embedded. No server, network calls, external files, build commands, API keys or missing CDN imports. Provide a real runnable attachment, without dumping the HTML in chat. Show load progress and meaningful errors. Start paused on the finished first frame with Director selected. Begin sound on a user gesture.
+
+Use a discreet Ukrainian interface. Small GOLDEN TIDE / ECLIPSE V mark at upper left, compact bottom-center transport with scrubber, time, chapters, camera, sound, fullscreen, quality and export. Keep top right and bottom left empty. H hides all UI. Space plays or pauses. R restarts. Arrows step one frame. Shift plus arrows seek a second. F toggles full screen. M toggles sound. 1 restores the locked Director at the current time. 2 chase, 3 bumper, 4 free orbit with pan and zoom, 5 yacht, 6 eclipse, 7 pilot, 8 glazing, 9 car detail, 0 waterline. Allow either car as the inspection subject. Alternate cameras are yours to design. Preserve all simulation state when changing views.
+
+Provide genuine offline 4K PNG capture and an export button for exactly 3840 by 2160, 60 progressive frames per second, 25.000 seconds, 1500 unique frames with synchronized 48 kHz stereo. Prefer MP4 with H.264 and AAC when supported. Provide an explicitly named compatible fallback such as WebM with video and audio if necessary. Check codec support before beginning. The user triggers rendering. Render each frame by index, wait for it to complete, bound encoder queues and memory, and write monotonic timestamps independent of wall-clock FPS. Keep the 16:9 gate and clean UI-free output. Show progress, allow cancellation, and restore the previous frame, view and audio state. No real-time screen capture. Do not render the full video for delivery.
+
+REQUIRED VALIDATION AND REPAIR
+
+Build, inspect, improve, and repeat. Do not ask me to discover visible bugs. Use intermediate previews and actual runtime checks wherever possible. Keep working through failures. Protect the quality of the last shot as carefully as the first.
+
+Pass A  /  Validate six mesh imports, orientation, dimensions, material channels, articulated parts, 1500 distinct camera samples, nine shot ranges and action clock monotonicity. Test camera projection independently before building effects. For a 3840 by 2160 viewport with origin at the upper-left edge and zero projection jitter, these fixed deck-space points should project within 0.5 pixel of the listed coordinates. They are invisible test markers only.
+
+Frame      XYZ in metres                Expected pixel XY
+0000       (0, 0, 21)                   (1980.04, 1438.38)
+0142       (8, 0.60, 99)                (1053.62, 1046.84)
+0351       (28.9, 0, 187)               (1948.12, 1362.73)
+0470       (42, 1, 252)                 (1663.72, 1552.75)
+0511       (57, 1, 253)                 (2080.97, 1169.16)
+0645       (63.45, 0, 273)              (1309.70, 1236.21)
+0792       (47, 0, 308)                 (1344.96, 1409.47)
+0869       (33.28, 0.666, 354.2)        (910.08, 1267.30)
+0984       (28, 0.50, 381)              (1749.90, 1217.38)
+1056       (39.6, -17.5, -35.4)         (1380.12, 1100.21)
+1269       (0, 0, 524)                  (1939.68, 1131.66)
+1499       (0, 0.62, 515)               (1949.29, 1161.30)
+
+Pass B  /  Run a lightweight simulation audit over all 1500 output times and relevant substeps. Record signed vehicle clearance, contact times, tyre support, suspension travel, slip, wheel angular speed, driver input, linear and angular momentum around impact, takeoff and landing velocities and minimum deck clearance. Check that normal forces are never tensile, airborne wheels exert no ground forces, the rear tyre actually passes the edge, no solid is crossed, no vehicle slides rigidly sideways without a cause and no collision creates energy. Find and fix visible trajectory discontinuities, including those outside the director's field of view. Verify a backward seek, replay and cold seek return the same event states.
+
+Pass C  /  Inspect the actual rendered scene from every shot including both sides of every cut. Check a few full-resolution crops of the gold contour, glass reflection, Pagani wheel, eclipsed rim and final portrait. Inspect frames 324–385, 470–531, 622–684, 869–990 and 1056–1082 in short sequences. Look for clipped cameras, mirrored letters on real cars, stale reflections, erroneous wheel spin, disconnected arms, snow-like spray, smeared motion, popping geometry and horizon seams. Fix the weakest shots and inspect them again. Prioritize believable weight, contact and material definition over extra decorative effects.
+
+Pass D  /  Open the packaged HTML offline. Check browser console, shaders, controls, resize, hide UI, alternate view and return to Director, random scrubbing and cancellation. Test a few frames of the export pipeline with audio, including one cut, at target settings when available. Check actual output dimensions, cadence, color, orientation and audio synchronization. Skip the full movie. Clearly distinguish tests run from tests unavailable in your environment. Never fabricate a pass, runtime or screenshot.
+
+Return the working HTML and a concise Ukrainian note with controls, measured event frames, largest camera projection error, tests actually completed, remaining limitations and any material approximations. Keep implementation choices yours. The comparison depends on a shared camera and on the quality of the world you independently build in front of it.

@@ -1,0 +1,21 @@
+{
+  "name": "golden-tide-eclipse-v",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node qa/shell.mjs && node qa/audit.mjs && node qa/offline.mjs && node qa/stress.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.25.11",
+    "mp4-muxer": "^5.2.2",
+    "playwright-core": "^1.56.1",
+    "three": "^0.180.0",
+    "webm-muxer": "^5.1.4"
+  }
+}

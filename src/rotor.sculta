@@ -1,0 +1,13 @@
+# Golden Tide - full floating cross-drilled carbon-ceramic rotor
+units("mm")
+def bolt_circle(n,r,a) = [(r*cos(2*pi*i/n+a), r*sin(2*pi*i/n+a),0) for i in range(n)]
+_bore = cyl(3.15,42,segs=12)
+cc_rotor = revolve([(105,-13.8),(106,-15),(194,-15),(196,-13),(196,-6),(195,-5),(177,-5),(177,5),(195,5),(196,6),(196,13),(194,15),(106,15),(105,13.8)],segs=128)
+  | cut(cyl(105.33,50,segs=128))
+  | cut(_bore,at=bolt_circle(20,138,0))
+  | cut(_bore,at=bolt_circle(20,153,0.049))
+  | cut(_bore,at=bolt_circle(20,168,0.113))
+  | cut(_bore,at=bolt_circle(20,183,0.19))
+  | cut(cyl(5.2,42,segs=16),at=bolt_circle(10,116,0))
+  | smooth(angle=35)
+  | mat("SiC",color=(0.26,0.26,0.26),metallic=0.7,roughness=0.31)
