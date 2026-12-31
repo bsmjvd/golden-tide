@@ -126,7 +126,7 @@ export function carMaterials(i){
  const grille=metal(0x99999c,.5,.47,{map:meshMap,bumpMap:meshMap,bumpScale:.0013});
  meshMap.repeat.set(10,3);
  const lightGlass=lacquer(0x363d48,.67,.15,.9,{envMapIntensity:1.35});
- const name=i?'Utopia':'Jesko';
+ const name=i?'Amara':'Vanta';
  const palette={paint,cf,black,liner,gap,polished,dark,chrome,trim,glass,lens,guide,projector,tail,brake,red,cavity,grille,lightGlass};
  for(let k in palette)palette[k].name=name+' / '+k;
  function update(s){
