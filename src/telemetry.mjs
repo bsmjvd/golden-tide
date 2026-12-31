@@ -5,7 +5,7 @@ const pair=(v,p=0,k=1)=>v.map(x=>n(x*k,p)).join(' / ');
 export function telemetry(world,i){
  const {sim,dolphins}=world,{cars,t}=sim.frames[i],ev=sim.events;
  $('readout').textContent='Frame '+String(i).padStart(4,'0')+'   ·   Film '+n(i/60,3)+' s   ·   Action '+n(t,3)+' s';
- let table='<thead><tr><th>Vehicle</th><th>Jesko</th><th>Utopia</th></tr></thead><tbody>';
+ let table='<thead><tr><th>Vehicle</th><th>Vanta</th><th>Amara</th></tr></thead><tbody>';
  const row=(name,formatter)=>{table+='<tr><td>'+name+'</td>'+SPEC.map((s,j)=>'<td>'+formatter(cars[j],s)+'</td>').join('')+'</tr>'};
  row('Speed, km/h',c=>n(c.speed*3.6,1));
  row('Engine RPM · gear',c=>n(c.rpm)+' · '+c.gear);
@@ -26,5 +26,5 @@ export function telemetry(world,i){
  row('Dry deck friction coefficient μ',(c,s)=>n(s.mu,3));
  row('Drag CdA / downforce ClA, m²',(c,s)=>pair([s.cdA,s.clA],3));
  $('metrics').innerHTML=table+'</tbody>';
- $('cues').textContent=`The cars touch at frame ${n(ev.contact,2)}. The Utopia’s right rear tyre loses support at frame ${n(ev.edgeOut,2)} and regains it at ${n(ev.edgeIn,2)}. The Jesko takes off at ${n(ev.release[0],2)} and lands at ${n(ev.land[0],2)}. The Utopia takes off at ${n(ev.release[1],2)} and lands at ${n(ev.land[1],2)}. The dolphins reach their highest points at frames ${dolphins.events.apex[0]} and ${dolphins.events.apex[1]}.`
+ $('cues').textContent=`The cars touch at frame ${n(ev.contact,2)}. The Amara’s right rear tyre loses support at frame ${n(ev.edgeOut,2)} and regains it at ${n(ev.edgeIn,2)}. The Vanta takes off at ${n(ev.release[0],2)} and lands at ${n(ev.land[0],2)}. The Amara takes off at ${n(ev.release[1],2)} and lands at ${n(ev.land[1],2)}. The dolphins reach their highest points at frames ${dolphins.events.apex[0]} and ${dolphins.events.apex[1]}.`
 }
