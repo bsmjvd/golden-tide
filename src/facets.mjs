@@ -10,7 +10,7 @@ function badge(p,m,U,pos,angle=0,rear=false){
    for(let i of [0,1,2]){
     c.fillStyle=['#d9c7a5','#241d28','#bac1bf'][i];c.beginPath();c.ellipse(0,0,242-13*i,98-13*i,0,0,TAU);c.fill()
    }
-   c.fillStyle='#151523';c.font='900 84px Arial';c.textAlign='center';c.fillText('PAGANI',0,30);c.font='bold 18px Arial';c.fillText('A U T O M O B I L I',0,56)
+   c.fillStyle='#151523';c.font='900 84px Arial';c.textAlign='center';c.fillText('SERENO',0,30);c.font='bold 18px Arial';c.fillText('A U T O M O B I L I',0,56)
   }else{
    c.beginPath();c.moveTo(-122,-131);c.quadraticCurveTo(0,-165,122,-131);c.lineTo(106,36);c.quadraticCurveTo(88,101,0,148);c.quadraticCurveTo(-88,101,-106,36);c.closePath();
    c.fillStyle='#e5b44c';c.fill();c.save();c.clip();
