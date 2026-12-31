@@ -135,7 +135,7 @@ export function water(x,z,t){
 // the sprung COM (yaw includes carriers). cgZ is aft of mid-wheelbase when
 // negative. K/C are per corner. Aero areas include their coefficients.
 export const SPEC=[
-  {name:'Jesko',mass:1435,inertia:[2075,2450,574],cgZ:-.167,cgY:.454,
+  {name:'Vanta',mass:1435,inertia:[2075,2450,574],cgZ:-.167,cgY:.454,
    unsprung:[38,43],wheelInertia:[1.42,1.84],radius:[.335,.355],
    track:[1.68,1.65],tread:[.28,.345],wheelbase:2.7,length:4.66,width:2.04,
    clearance:.124,roof:1.21,spring:[81500,95400],damper:[4770,5270],
@@ -143,7 +143,7 @@ export const SPEC=[
    antiRoll:[22600,23800],mu:1.241,cornering:18.2,cdA:.74,clA:2.08,copZ:-.27,aeroBalance:.47,
    engineTorque:1225,gears:[11.9,9.24,7.08,5.82,4.82,4.08,3.47,2.95,2.54],
    upshift:7970,downshift:4850,shiftTime:.069,brakeBias:.586},
-  {name:'Utopia',mass:1502,inertia:[2240,2680,615],cgZ:-.196,cgY:.471,
+  {name:'Amara',mass:1502,inertia:[2240,2680,615],cgZ:-.196,cgY:.471,
    unsprung:[39,45],wheelInertia:[1.55,1.96],radius:[.34,.36],
    track:[1.68,1.66],tread:[.275,.345],wheelbase:2.8,length:4.61,width:2.046,
    clearance:.124,roof:1.20,spring:[73300,86200],damper:[4080,4700],
