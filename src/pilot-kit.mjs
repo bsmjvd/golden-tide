@@ -257,7 +257,7 @@ class Part {
 
 export function fabrication(parent,index) {
   const root = new T.Group();
-  root.name = index ? 'Utopia / cabin' : 'Jesko / cabin';
+  root.name = index ? 'Amara / cabin' : 'Vanta / cabin';
   parent.add(root);
   const job = {rigid:new Map(), flex:new Map()};
   const bones = [];
