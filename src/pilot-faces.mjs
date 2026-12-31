@@ -125,13 +125,13 @@ export function analogAtlas() {
       }
     }
     f.text(name,cx,cy+r*.384,r*(main?.069:.092),0xe6ceb2,.113,1.08);
-    f.text(main?'UTOPIA':'GT',cx,cy-r*.425,r*.090,0xdfbd98,.111,1.1);
+    f.text(main?'AMARA':'GT',cx,cy-r*.425,r*.090,0xdfbd98,.111,1.1);
     f.arc(cx,cy,r*.139,0,TAU,3.5,0x997552);
   });
   return {f,uv};
 }
 
-export function paganiGear(p) {
+export function serenoGear(p) {
   const f = new Face(128,144);
   f.screen(p,.035,.039,-.007);
   let last = '';
@@ -145,13 +145,13 @@ export function paganiGear(p) {
   };
 }
 
-export function paganiBadge(p) {
+export function serenoBadge(p) {
   const f = new Face(272,80,0x1e1c21);
-  f.text('PAGANI',136,22,36,0xf5d6a3,.104,1.095);
+  f.text('SERENO',136,22,36,0xf5d6a3,.104,1.095);
   f.screen(p,.045,.012,-.0003);
 }
 
-export function jeskoCluster(p) {
+export function vantaCluster(p) {
   const f = new Face(720,288);
   f.screen(p,.218,.087,-.010);
   for (let i=0;i<112;i++) {
@@ -196,10 +196,10 @@ export function jeskoCluster(p) {
   };
 }
 
-export function jeskoConsole(p) {
+export function vantaConsole(p) {
   const f = new Face(512,672,0x0b1118);
   f.screen(p,.161,.211,-.015);
-  f.text('JESKO',256,26,24,0xf6f6f6,.112,1.478);
+  f.text('VANTA',256,26,24,0xf6f6f6,.112,1.478);
   f.line(26,69,486,69,1.5,0x535e69);
   f.text('DRIVE',94,91,15,dim); f.text('CHASSIS',256,91,15,amber);
   f.text('AERO',411,91,15,dim); f.rect(197,125,118,3,amber);
