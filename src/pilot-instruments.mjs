@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {D, V, X, Z, TAU, sides, mix, clamp} from './pilot-kit.mjs';
-import {analogAtlas, minDial, maxDial, paganiGear, paganiBadge, jeskoCluster, jeskoConsole} from './pilot-faces.mjs';
+import {analogAtlas, minDial, maxDial, serenoGear, serenoBadge, vantaCluster, vantaConsole} from './pilot-faces.mjs';
 
 // Front is +Z. All local instrument faces present towards -Z, the observer.
 function dash(p,m) {
@@ -42,7 +42,7 @@ function dash(p,m) {
   if(violet) {
     passenger.disk(gun,[0,0,-.002],.074,.012,36,.275);
     passenger.torus(silver,[0,0,-.009],.070,.0035,40,6,.265);
-    paganiBadge(passenger.at([0,0,-.011],[0,0,0],[1.49,1.48,1]));
+    serenoBadge(passenger.at([0,0,-.011],[0,0,0],[1.49,1.48,1]));
   } else {
     register(passenger,m,.269,.033);
     passenger.seam(trim,[[-.124,.034,.000],[.081,.034,.002],[.135,.023,.003]],.0024,22);
@@ -111,7 +111,7 @@ function analog(kit,updates) {
   const gear=binnacle.at([0,-.017,-.019]);
   gear.box(silver,[0,0,0],[.043,.054,.012],.008,4,.003);
   gear.box(shadow,[0,0,-.005],[.039,.047,.003],.004,2);
-  updates.push(paganiGear(gear));
+  updates.push(serenoGear(gear));
   for (const s of sides) turbine(p.at([s*.062,.692,.502],[.287,0,0]),m,.051);
   const instrument=p.at([0,.542,.386],[.349,0,0]);
   instrument.box(weave,[0,0,.023],[.230,.239,.094],.061,6,.016);
@@ -148,12 +148,12 @@ function digital(kit,updates) {
   cluster.box(steel,[0,0,.002],[.247,.116,.012],.020,4,.004);
   cluster.box(shadow,[0,0,-.005],[.235,.105,.009],.011,4,.003);
   cluster.box(suede,[0,.064,.011],[.260,.023,.101],.010,5,.006);
-  updates.push(jeskoCluster(cluster));
+  updates.push(vantaCluster(cluster));
   const panel=p.at([0,.550,.383],[.411,0,0]);
   panel.box(weave,[0,0,.041],[.206,.274,.087],.023,5,.013);
   panel.box(steel,[0,0,.001],[.193,.263,.017],.023,5,.005);
   panel.box(shadow,[0,0,-.009],[.185,.254,.011],.020,5,.004);
-  jeskoConsole(panel);
+  vantaConsole(panel);
   for (const s of sides) {
     const vent=panel.at([s*.133,.016,.014],[0,0,s*1.411]);
     register(vent,m,.174,.039);
@@ -232,7 +232,7 @@ function wheel(p,m,r) {
     p.torus(trim,[0,0,-.046],.045,.0014,32,6);
     p.disk(gun,[0,0,-.046],.039,.005,32,.465);
     p.torus(silver,[0,0,-.049],.037,.0026,36,6,.429);
-    paganiBadge(p.at([0,0,-.049]));
+    serenoBadge(p.at([0,0,-.049]));
   } else {
     p.box(weave,[0,-.078,.009],[.062,.114,.030],.018,4,.006);
     p.box(steel,[0,-.090,-.006],[.047,.071,.013],.016,4,.004);
