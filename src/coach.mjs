@@ -215,7 +215,7 @@ function glasshouse(p,m,car){
  line(p,m.gap,[wind(.327,0),add(wind(.197,.07),0,.021,.011),wiper(.548)],.0064,26);
 }
 export function makeCar(root,index){
- const body=group(root,index?'Utopia • violet':'Jesko • gold'),staticPart=group(body,'Body in white'),m=carMaterials(index);
+ const body=group(root,index?'Amara • violet':'Vanta • gold'),staticPart=group(body,'Body in white'),m=carMaterials(index);
  const profile=shell(staticPart,m,index);
  glasshouse(staticPart,m,profile);makeFascias(staticPart,m,profile);
  const panels=batch(staticPart);
