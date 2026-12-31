@@ -33,9 +33,9 @@ export async function buildWorld(canvas,status){
  const deck=await makeDeck(stage,sky.uniforms,sim.frames,sky.key.shadow);
  const glass=makeWindbreak(stage,sky.uniforms);
  const ocean=makeOcean(scene,sky.uniforms,deck.u.uTeak.value);
- await status(37,'Jesko  /  Liquid Gold');
+ await status(37,'Vanta  /  Liquid Gold');
  const racing=group(set),cars=[makeCar(racing,0)];
- await status(49,'Utopia  /  Amethyst');
+ await status(49,'Amara  /  Amethyst');
  cars.push(makeCar(racing,1));
  await status(62,'Preparing waves and spray');
  const fx=group(set),spray=makeSpray(fx,{...sim,water,edge,edgeHeight,ramp,vessel});
